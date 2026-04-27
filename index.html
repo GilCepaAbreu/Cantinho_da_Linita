@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantinho da Linita — Sala de Estudo · Serzedo</title>
+    <meta name="description"
+        content="Centro de estudos Cantinho da Linita em Serzedo, Vila Nova de Gaia. Apoio escolar personalizado, sala de estudo acolhedora. Avaliação 5,0 ★.">
+    <!-- Font Awesome 6 (ícones profissionais sem emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f3a5f;
+            --primary-light: #6b5678;
+            --primary-dark: #362742;
+            --accent: #c9a44b;
+            --accent-light: #e4cc87;
+            --white: #fefdfa;
+            --off-white: #f9f6f2;
+            --text: #3a2e40;
+            --text-light: #5e5265;
+            --text-muted: #807386;
+            --shadow-sm: 0 1px 3px rgba(50, 30, 60, 0.05);
+            --shadow: 0 8px 28px rgba(50, 30, 60, 0.08);
+            --shadow-lg: 0 20px 50px rgba(50, 30, 60, 0.12);
+            --shadow-glow: 0 0 45px rgba(79, 58, 95, 0.14);
+            --radius-sm: 10px;
+            --radius: 18px;
+            --radius-lg: 28px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* CURSOR PERSONALIZADO (apenas desktop) */
+        .custom-cursor {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            background: radial-gradient(circle, rgba(201, 164, 75, 0.45) 0%, rgba(79, 58, 95, 0.25) 70%, transparent 100%);
+            mix-blend-mode: multiply;
+            transition: transform 0.15s ease-out, width 0.2s, height 0.2s;
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor.hover-link {
+            width: 42px;
+            height: 42px;
+            background: radial-gradient(circle, rgba(201, 164, 75, 0.6) 0%, rgba(79, 58, 95, 0.35) 60%, transparent 100%);
+            mix-blend-mode: normal;
+        }
+
+        @media (max-width: 768px) {
+            .custom-cursor {
+                display: none;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(254, 253, 250, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 2px 24px rgba(50, 30, 60, 0.08);
+            padding: 8px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .navbar .logo {
+            font-size: 1.3rem;
+            font-weight: 650;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar .logo .icon-circle {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            box-shadow: 0 4px 14px rgba(79, 58, 95, 0.25);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 50px;
+            transition: all var(--transition);
+            font-size: 0.93rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary);
+            background: rgba(79, 58, 95, 0.06);
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 18px rgba(201, 164, 75, 0.3);
+        }
+
+        .nav-cta:hover {
+            background: #b38d36 !important;
+            color: #fff !important;
+            box-shadow: 0 6px 24px rgba(201, 164, 75, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary-dark);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        @media (max-width: 850px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(254, 253, 250, 0.96);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                padding: 100px 30px 40px;
+                gap: 4px;
+                transition: right 0.4s ease;
+                box-shadow: -8px 0 30px rgba(0, 0, 0, 0.06);
+                border-radius: 0 0 0 28px;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                padding: 13px 20px;
+                width: 100%;
+                text-align: left;
+                border-radius: 14px;
+                font-size: 1.05rem;
+            }
+
+            .nav-cta {
+                text-align: center;
+                margin-top: 6px;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(170deg, #f3edf7 0%, #faf6ee 35%, #f6efe5 100%);
+            padding: 120px 28px 80px;
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.4;
+            animation: floatShape 10s infinite ease-in-out;
+        }
+
+        .hero-shape:nth-child(1) {
+            width: 320px;
+            height: 320px;
+            background: rgba(170, 140, 190, 0.4);
+            top: -70px;
+            left: -50px;
+        }
+
+        .hero-shape:nth-child(2) {
+            width: 260px;
+            height: 260px;
+            background: rgba(201, 164, 75, 0.35);
+            bottom: -60px;
+            right: -40px;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(20px, -25px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-10px, -15px) scale(0.96);
+            }
+
+            75% {
+                transform: translate(-15px, 20px) scale(1.03);
+            }
+        }
+
+        .hero .container {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            font-weight: 750;
+            line-height: 1.15;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), #b48b2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .stars-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .stars-badge .star-icon {
+            color: #e0a800;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin: 18px 0 28px;
+            max-width: 440px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(79, 58, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(79, 58, 95, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image .floating-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 30px 24px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 320px;
+            width: 100%;
+            animation: gentleFloat 7s infinite ease-in-out;
+        }
+
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .floating-card .big-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .floating-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .floating-card .rating {
+            font-size: 1.6rem;
+            color: #e0a800;
+            font-weight: 700;
+        }
+
+        .floating-card .badge-mulher {
+            display: inline-block;
+            background: #efe4f7;
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .hero-image .blob-behind {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(170, 140, 190, 0.3) 0%, transparent 70%);
+            border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+            animation: blobMorph 9s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes blobMorph {
+
+            0%,
+            100% {
+                border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+            }
+
+            30% {
+                border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
+            }
+
+            60% {
+                border-radius: 55% 45% 60% 40% / 40% 60% 50% 50%;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-content p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image .floating-card {
+                max-width: 270px;
+            }
+
+            .hero-image .blob-behind {
+                width: 240px;
+                height: 240px;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 80px 28px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            background: #ede2f5;
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* SOBRE */
+        #sobre {
+            background: #fff;
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-texto h3 {
+            font-size: 1.7rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .sobre-texto p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .info-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .info-tag {
+            background: #f8f5fa;
+            border: 1px solid #e2d6ec;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sobre-imagem {
+            background: linear-gradient(145deg, #f1e9f7, #fcf9f4);
+            border-radius: var(--radius-lg);
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sobre-imagem .big-num {
+            font-size: 5.5rem;
+            font-weight: 750;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -15px;
+            right: 0px;
+            line-height: 1;
+        }
+
+        .sobre-imagem .statement {
+            font-weight: 650;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .sobre-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* SERVIÇOS */
+        #servicos {
+            background: var(--off-white);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: #e2d6ec;
+        }
+
+        .card .card-icon {
+            font-size: 2.4rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(170, 140, 190, 0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: 0.6s;
+            pointer-events: none;
+        }
+
+        .card:hover::after {
+            width: 130px;
+            height: 130px;
+            top: -50px;
+            right: -50px;
+        }
+
+        /* AVALIAÇÃO */
+        #avaliacao {
+            background: linear-gradient(160deg, #f7f1f9, #fefdfa);
+        }
+
+        .review-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .review-card .quote-mark {
+            font-size: 6rem;
+            color: var(--accent-light);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            line-height: 1;
+            font-family: Georgia, serif;
+            opacity: 0.6;
+        }
+
+        .review-stars {
+            font-size: 2rem;
+            color: #e0a800;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .review-card p {
+            font-size: 1.15rem;
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background: #fff;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contacto-info .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .info-item .info-icon {
+            font-size: 1.4rem;
+            color: var(--primary);
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .info-item span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+            width: 100%;
+            background: #eae0f0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 700px) {
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background: #302436;
+            color: #cfc0d6;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #e4cc87;
+        }
+
+        /* REVEAL ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="icon-circle"><i class="fas fa-book-open"></i></span>
+                Cantinho da Linita
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                <li><a href="#avaliacao" class="nav-link">Avaliações</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                <li><a href="tel:+351934649060" class="nav-cta btn"><i class="fas fa-phone-alt"></i> Ligar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <div class="stars-badge">
+                    <span class="star-icon">★★★★★</span> 5,0 — avaliação no Google
+                </div>
+                <h1>
+                    O <span class="highlight">cantinho</span> perfeito para o teu <span class="highlight">estudo</span>
+                </h1>
+                <p>
+                    Centro de estudos acolhedor em Serzedo, Vila Nova de Gaia. Apoio personalizado num ambiente
+                    tranquilo, pensado para o teu sucesso.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contacto" class="btn btn-primary"><i class="fas fa-map-pin"></i> Visitar-nos</a>
+                    <a href="tel:+351934649060" class="btn btn-outline"><i class="fas fa-phone-alt"></i> 934 649 060</a>
+                </div>
+            </div>
+            <div class="hero-image reveal">
+                <div class="blob-behind"></div>
+                <div class="floating-card">
+                    <div class="big-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Cantinho da Linita</h3>
+                    <div class="rating">★★★★★ 5,0</div>
+                    <p style="font-size:0.85rem;color:var(--text-muted);">Sala de Estudo · Centro de estudos</p>
+                    <span class="badge-mulher"><i class="fas fa-female"></i> Identifica-se como pertencente a
+                        mulheres</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Acerca de nós</span>
+                <h2>Um espaço dedicado a aprender</h2>
+                <p>No Cantinho da Linita, cada aluno encontra apoio, foco e motivação para crescer academicamente.</p>
+            </div>
+            <div class="sobre-grid">
+                <div class="sobre-texto reveal">
+                    <h3>Ambiente acolhedor e focado</h3>
+                    <p>
+                        Localizado na <strong>Rua 25 de Abril, 753 — Serzedo</strong>, o Cantinho da Linita é mais do
+                        que um centro de estudos: é um refúgio de concentração e carinho. Com uma avaliação perfeita de
+                        <strong>5,0 estrelas</strong>, orgulhamo-nos de oferecer um acompanhamento próximo e
+                        personalizado.
+                    </p>
+                    <p>
+                        <strong>Horário:</strong> Aberto hoje até às <strong>19:00</strong>. Ideal para quem procura um
+                        espaço tranquilo depois das aulas ou para sessões de estudo produtivas.
+                    </p>
+                    <div class="info-tags">
+                        <span class="info-tag"><i class="fas fa-map-marker-alt"></i> Serzedo, V.N. Gaia</span>
+                        <span class="info-tag"><i class="fas fa-clock"></i> Fecha às 19:00</span>
+                        <span class="info-tag"><i class="fas fa-user-friends"></i> Espaço feminino</span>
+                        <span class="info-tag"><i class="fas fa-star"></i> 5,0 estrelas</span>
+                    </div>
+                </div>
+                <div class="sobre-imagem reveal">
+                    <div class="big-num">5.0</div>
+                    <i class="fas fa-chalkboard-teacher" style="font-size:3.2rem;color:var(--primary);opacity:0.8;"></i>
+                    <div class="statement">Centro de Excelência Educativa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">O que oferecemos</span>
+                <h2>Serviços pensados para ti</h2>
+                <p>Cada detalhe foi criado para proporcionar a melhor experiência de estudo.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <h4>Apoio Escolar</h4>
+                    <p>Acompanhamento individualizado para todas as disciplinas, do básico ao secundário.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-door-open"></i></div>
+                    <h4>Sala de Estudo</h4>
+                    <p>Espaço silencioso, organizado e confortável para te concentrares ao máximo.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h4>Orientação Pedagógica</h4>
+                    <p>Métodos de estudo personalizados e acompanhamento próximo do teu progresso.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Ambiente Seguro</h4>
+                    <p>Espaço identificado como feminino, promovendo confiança, respeito e bem-estar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÃO -->
+    <section id="avaliacao">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Avaliações</span>
+                <h2>O que dizem de nós</h2>
+            </div>
+            <div class="review-card reveal">
+                <div class="quote-mark">“</div>
+                <div class="review-stars">★★★★★</div>
+                <p>
+                    Um espaço incrível! A atenção ao detalhe e o carinho com que cada aluno é tratado fazem toda a
+                    diferença. Super recomendo o Cantinho da Linita para quem quer realmente aprender num ambiente
+                    acolhedor.
+                </p>
+                <span class="author">— Cliente Google Maps · 5,0 ★</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Contacto</span>
+                <h2>Vem conhecer-nos</h2>
+                <p>Estamos em Serzedo, prontos para te receber.</p>
+            </div>
+            <div class="contacto-grid reveal">
+                <div class="contacto-info">
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <div><strong>Morada</strong><span>Rua 25 de Abril, 753<br>4410-014 Serzedo, V.N. Gaia</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-phone-alt"></i></span>
+                        <div><strong>Telefone</strong><span>934 649 060</span></div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-clock"></i></span>
+                        <div><strong>Horário</strong><span>Aberto · Fecha às 19:00</span></div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-map-pin"></i></span>
+                        <div><strong>Código Plus</strong><span>392J+RW Serzedo</span></div>
+                    </div>
+                    <a href="tel:+351934649060" class="btn btn-primary" style="margin-top:12px;"><i
+                            class="fas fa-phone-alt"></i> Ligar agora</a>
+                </div>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps?q=Cantinho+da+Linita,+R.+25+de+Abril+753,+4410-014+Serzedo&output=embed"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa do Cantinho da Linita">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <strong>Cantinho da Linita — Sala de Estudo</strong> · Serzedo, Vila Nova de Gaia</p>
+        <p style="font-size:0.8rem;margin-top:4px;">Identifica-se como pertencente a mulheres · Avaliação Google: ★★★★★
+            5,0</p>
+    </footer>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        (function () {
+            // CURSOR PERSONALIZADO
+            const cursor = document.getElementById('cursor');
+            if (cursor && window.innerWidth > 768) {
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                });
+                const hoverTargets = document.querySelectorAll('a, button, .btn, .card, .floating-card, .nav-link, .info-tag, .review-card');
+                hoverTargets.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover-link'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover-link'));
+                });
+            }
+
+            // NAVBAR SCROLL
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                    backToTop.classList.add('show');
+                } else {
+                    navbar.classList.remove('scrolled');
+                    backToTop.classList.remove('show');
+                }
+            });
+
+            // MOBILE MENU
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const linkItems = navLinks.querySelectorAll('a');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('open');
+            });
+            linkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // BACK TO TOP
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // REVEAL ON SCROLL
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealElements.forEach(el => observer.observe(el));
+
+            window.addEventListener('load', () => {
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 50) {
+                        el.classList.add('visible');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
